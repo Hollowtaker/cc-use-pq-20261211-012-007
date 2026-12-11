@@ -4,10 +4,11 @@
 
 ## 操作
 
-使用 Node.js 22。执行 `npm test` 检查产品行为，`npm run acceptance` 运行一组离线样例。构建后使用 `node dist/src/cli.js`。以下命令的清单是 JSON，例如 `{"capsules":[{"label":"LineA","file":"line-a.bin"}]}`。文件路径相对清单目录。
+使用 Node.js 22。执行 `npm test` 检查产品行为，`npm run acceptance` 运行一组离线样例，`npm run benchmark` 生成同车一百个合成批次（仅两处错件）并验证从读入到完整签发/待核清单在五秒内完成。构建后使用 `node dist/src/cli.js`。以下命令的清单是 JSON，例如 `{"capsules":[{"label":"LineA","file":"line-a.bin"}]}`。文件路径相对清单目录。
 
 - `review <清单>` 查看胶囊和批次状态。
 - `shift <清单>` 生成班次概览。用 `exceptions <清单>` 查看待补的检验阶段和异常来源。
+- `trace <清单>` 回查同车交付里的错件：区分旧读端不认识的条目（`unrecognized-entry`，例如不支持的版次）与内容入错批次的完整条目（`wrong-batch`），并给出错件真实原件位置（胶囊、序列号、偏移、长度、摘要）和推断的真实归属批次，同时输出可签发清单与待核批次及原因。
 - `issue <清单> <批号> <见证>` 保存放行见证。用 `reopen <清单> <见证>` 复算，用 `original <清单> <见证>` 查看原件。
 - `inventory <清单> <库位> <盘点时点> <范围起点> <收件时点>` 输出库存目录。使用 `as-of <清单> <目录> <时点>` 复查早先的结果。
 - `delta <旧清单> <新清单>` 查批次办理变化，`report <清单> <开始> <结束> <族号或*> <字节上限>` 输出阶段 CSV。

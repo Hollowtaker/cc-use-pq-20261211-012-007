@@ -5,6 +5,7 @@ import { sourceLookup } from "./dispatch/source.js";
 import { shift } from "./quality/shift.js";
 import { depot, readDepot, select } from "./capsule/depot.js";
 import { exceptions } from "./quality/exceptions.js";
+import { traceDelivery } from "./quality/trace.js";
 import { changes } from "./quality/compare.js";
 import { csvReport, operatingReport } from "./quality/report.js";
 import { parsePlan, plan } from "./dispatch/plan.js";
@@ -44,6 +45,13 @@ async function operational(args: string[]): Promise<boolean> {
   if (action === "exceptions") {
     operands(args, 2);
     output(exceptions(review(await loadManifest(manifest))));
+    return true;
+  }
+  if (action === "trace") {
+    operands(args, 2);
+    const traced = traceDelivery(await loadManifest(manifest));
+    if (traced.findings.length > 0) process.exitCode = 1;
+    output(traced);
     return true;
   }
   if (action === "delta") {
